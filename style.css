@@ -1,0 +1,937 @@
+/* =========================================
+   GOOGLE FONT & RESET
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+/* =========================================
+   BODY
+========================================= */
+
+body{
+    color:white;
+    overflow-x:hidden;
+    background:linear-gradient(-45deg,#020617,#0f172a,#1e3a8a,#312e81,#0f172a);
+    background-size:400% 400%;
+    animation:bgMove 15s ease infinite;
+    position:relative;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating Glowing Background */
+
+body::before,
+body::after{
+    content:"";
+    position:fixed;
+    width:450px;
+    height:450px;
+    border-radius:50%;
+    filter:blur(120px);
+    z-index:-1;
+}
+
+body::before{
+    top:-150px;
+    left:-120px;
+    background:#00d4ff55;
+}
+
+body::after{
+    bottom:-180px;
+    right:-100px;
+    background:#8b5cf655;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero{
+
+    min-height:100vh;
+
+    background:
+    linear-gradient(rgba(5,10,25,.82),rgba(5,10,25,.88)),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:50px;
+}
+
+.overlay{
+
+    width:100%;
+    max-width:900px;
+    text-align:center;
+
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.overlay h1{
+
+    font-size:65px;
+    font-weight:800;
+
+    background:linear-gradient(
+        90deg,
+        #00d4ff,
+        #4facfe,
+        #8b5cf6,
+        #00d4ff
+    );
+
+    background-size:300%;
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    animation:titleMove 8s linear infinite;
+
+    margin-bottom:18px;
+
+}
+
+@keyframes titleMove{
+
+    from{
+        background-position:0%;
+    }
+
+    to{
+        background-position:300%;
+    }
+
+}
+
+.overlay p{
+
+    color:#d6d6d6;
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:40px;
+
+}
+
+/* =========================================
+   FORM CONTAINER
+========================================= */
+
+.planner-box{
+
+    background:rgba(255,255,255,.10);
+
+    backdrop-filter:blur(22px);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    border-radius:28px;
+
+    padding:40px;
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,.45),
+    0 0 30px rgba(0,212,255,.15);
+
+    transition:.4s;
+
+}
+
+.planner-box:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+    0 30px 70px rgba(0,0,0,.55),
+    0 0 45px rgba(0,212,255,.25);
+
+}
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.input-group{
+
+    display:flex;
+
+    align-items:center;
+
+    margin:18px 0;
+
+    padding:16px 20px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    transition:.35s;
+
+}
+
+.input-group:hover{
+
+    border-color:#00d4ff;
+
+}
+
+.input-group:focus-within{
+
+    border-color:#00d4ff;
+
+    box-shadow:
+    0 0 20px rgba(0,212,255,.35);
+
+    transform:scale(1.02);
+
+}
+
+.input-group i{
+
+    color:#00d4ff;
+
+    font-size:20px;
+
+    margin-right:16px;
+
+}
+
+/* =========================================
+   INPUT
+========================================= */
+
+.input-group input,
+.input-group select{
+
+    width:100%;
+
+    border:none;
+
+    outline:none;
+
+    background:transparent;
+
+    color:white;
+
+    font-size:16px;
+
+}
+
+.input-group input::placeholder{
+
+    color:#cccccc;
+
+}
+
+.input-group input[type="date"]{
+
+    color:#ffffff;
+
+}
+
+select{
+
+    cursor:pointer;
+
+}
+
+select option{
+
+    color:black;
+
+}
+
+/* =========================================
+   DATE CONTAINER
+========================================= */
+
+.date-container{
+
+    display:flex;
+
+    gap:18px;
+
+}
+
+.date-container .input-group{
+
+    width:100%;
+
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+#planBtn{
+
+    width:100%;
+
+    margin-top:25px;
+
+    padding:17px;
+
+    border:none;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    letter-spacing:.5px;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        90deg,
+        #00d4ff,
+        #0077ff,
+        #8b5cf6,
+        #00d4ff
+    );
+
+    background-size:300%;
+
+    animation:buttonGradient 6s linear infinite;
+
+    transition:.35s;
+
+}
+
+@keyframes buttonGradient{
+
+    from{
+
+        background-position:0%;
+
+    }
+
+    to{
+
+        background-position:300%;
+
+    }
+
+}
+
+#planBtn:hover{
+
+    transform:translateY(-4px) scale(1.02);
+
+    box-shadow:
+    0 15px 35px rgba(0,212,255,.45);
+
+}
+
+#planBtn:active{
+
+    transform:scale(.98);
+
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:
+    linear-gradient(#00d4ff,#8b5cf6);
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#0f172a;
+
+}
+/* =========================================
+   RESULTS SECTION
+========================================= */
+
+.results{
+
+    width:90%;
+
+    margin:70px auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+
+    gap:30px;
+
+}
+
+/* =========================================
+   RESULT CARDS
+========================================= */
+
+.card{
+
+    position:relative;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:22px;
+
+    padding:28px;
+
+    overflow:hidden;
+
+    transition:.4s;
+
+    animation:fadeUp .8s ease;
+
+}
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:5px;
+
+    background:linear-gradient(
+    90deg,
+    #00d4ff,
+    #8b5cf6,
+    #00d4ff);
+
+}
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:
+
+    0 20px 50px rgba(0,0,0,.45),
+
+    0 0 25px rgba(0,212,255,.25);
+
+}
+
+.card h2{
+
+    color:#00d4ff;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:18px;
+
+    font-size:24px;
+
+}
+
+.card div{
+
+    color:#e8e8e8;
+
+    line-height:1.9;
+
+}
+
+/* =========================================
+   PLACE CARDS
+========================================= */
+
+.place-card{
+
+    background:rgba(255,255,255,.07);
+
+    border-left:5px solid #00d4ff;
+
+    border-radius:16px;
+
+    padding:18px;
+
+    margin-top:15px;
+
+    transition:.35s;
+
+}
+
+.place-card:hover{
+
+    transform:translateX(8px);
+
+    background:rgba(255,255,255,.12);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+}
+
+.place-card h3{
+
+    color:#00d4ff;
+
+    margin-bottom:10px;
+
+}
+
+.place-card p{
+
+    color:#dddddd;
+
+}
+
+/* =========================================
+   WEATHER
+========================================= */
+
+#weatherResult{
+
+    font-size:16px;
+
+}
+
+#weatherResult img{
+
+    width:90px;
+
+    filter:drop-shadow(0 0 15px rgba(255,255,255,.5));
+
+}
+
+/* =========================================
+   PACKING LIST
+========================================= */
+
+#packingResult{
+
+    padding-left:25px;
+
+}
+
+#packingResult li{
+
+    margin-bottom:12px;
+
+    transition:.25s;
+
+}
+
+#packingResult li:hover{
+
+    color:#00d4ff;
+
+    transform:translateX(6px);
+
+}
+
+/* =========================================
+   BUDGET
+========================================= */
+
+#budgetResult h3{
+
+    color:#00d4ff;
+
+    margin-bottom:15px;
+
+}
+
+#budgetResult p{
+
+    margin-bottom:12px;
+
+}
+
+/* =========================================
+   AI ITINERARY
+========================================= */
+
+#itineraryResult{
+
+    line-height:1.9;
+
+    color:#efefef;
+
+}
+
+#itineraryResult h3{
+
+    color:#00d4ff;
+
+    margin:22px 0 14px;
+
+    font-size:22px;
+
+}
+
+#itineraryResult ul{
+
+    margin-left:25px;
+
+}
+
+#itineraryResult li{
+
+    margin-bottom:10px;
+
+}
+
+#itineraryResult strong{
+
+    color:#ffffff;
+
+}
+
+#itineraryResult p{
+
+    margin-bottom:15px;
+
+}
+
+/* =========================================
+   MAP
+========================================= */
+
+#map{
+
+    width:100%;
+
+    height:360px;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    border:2px solid rgba(255,255,255,.15);
+
+    box-shadow:
+
+    0 20px 40px rgba(0,0,0,.4),
+
+    0 0 20px rgba(0,212,255,.3);
+
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer{
+
+    margin-top:70px;
+
+    padding:30px;
+
+    text-align:center;
+
+    color:#cfcfcf;
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(20px);
+
+    border-top:1px solid rgba(255,255,255,.1);
+
+}
+
+/* =========================================
+   LOADING EFFECT
+========================================= */
+
+.loading{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.loading span{
+
+    width:12px;
+
+    height:12px;
+
+    border-radius:50%;
+
+    background:#00d4ff;
+
+    animation:bounce 1s infinite;
+
+}
+
+.loading span:nth-child(2){
+
+    animation-delay:.2s;
+
+}
+
+.loading span:nth-child(3){
+
+    animation-delay:.4s;
+
+}
+
+@keyframes bounce{
+
+    0%,80%,100%{
+
+        transform:scale(0);
+
+    }
+
+    40%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* =========================================
+   CARD ANIMATION
+========================================= */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(45px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =========================================
+   FLOATING EFFECT
+========================================= */
+
+.card:nth-child(odd){
+
+    animation:float1 6s ease-in-out infinite;
+
+}
+
+.card:nth-child(even){
+
+    animation:float2 7s ease-in-out infinite;
+
+}
+
+@keyframes float1{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-6px);
+
+    }
+
+}
+
+@keyframes float2{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(6px);
+
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:992px){
+
+.results{
+
+grid-template-columns:1fr;
+
+}
+
+.overlay h1{
+
+font-size:48px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.hero{
+
+padding:25px;
+
+}
+
+.overlay h1{
+
+font-size:36px;
+
+}
+
+.overlay p{
+
+font-size:15px;
+
+}
+
+.planner-box{
+
+padding:22px;
+
+}
+
+.date-container{
+
+flex-direction:column;
+
+}
+
+.results{
+
+grid-template-columns:1fr;
+
+}
+
+.card{
+
+padding:20px;
+
+}
+
+#map{
+
+height:260px;
+
+}
+
+}
+
+@media(max-width:500px){
+
+.overlay h1{
+
+font-size:30px;
+
+}
+
+.card h2{
+
+font-size:20px;
+
+}
+
+#planBtn{
+
+font-size:16px;
+
+padding:15px;
+
+}
+
+}
+.weather-tip{
+
+    margin-top:20px;
+
+    background:#1d2736;
+
+    border-left:5px solid #00d4ff;
+
+    padding:15px;
+
+    border-radius:10px;
+
+}
+
+.weather-tip h4{
+
+    color:#00d4ff;
+
+    margin-bottom:8px;
+
+}
+
+.weather-tip p{
+
+    color:#e5e7eb;
+
+    line-height:1.6;
+
+}
