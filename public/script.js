@@ -2,7 +2,8 @@
 // Smart Travel Planner AI
 // ===============================
 
-// OpenWeather API
+// API Base URL (for local dev and production)
+const API_BASE = window.location.origin;
 
 // DOM Elements
 const planBtn = document.getElementById("planBtn");
@@ -83,31 +84,31 @@ planBtn.addEventListener("click", async () => {
 
 
 // ===============================
-// Weather API
+// Weather API (calls backend)
 // ===============================
 async function getWeather(city){
 
-    const url =
-    `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${WEATHER_API_KEY}&units=metric`;
-
     try{
-
-        const response = await fetch(url);
+        const response = await fetch(`${API_BASE}/api/weather`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ city })
+        });
 
         const data = await response.json();
 
-        if(data.cod!=200){
-
+        if(!response.ok || data.error){
             weatherResult.innerHTML="City not found.";
-
             return;
         }
 
         displayWeather(data);
 
-        updateMap(data.coord.lat,data.coord.lon,city);
+        updateMap(data.coord.lat, data.coord.lon, city);
 
-        await getTouristPlaces(data.coord.lat,data.coord.lon);
+        await getTouristPlaces(data.coord.lat, data.coord.lon);
 
         generatePackingList(data);
 
@@ -118,9 +119,8 @@ async function getWeather(city){
     }
 
     catch(error){
-
+        console.error('Error:', error);
         weatherResult.innerHTML="Unable to fetch weather.";
-
     }
 
 }
@@ -179,51 +179,42 @@ function displayWeather(data){
     // Store weather data
     planData.weather = `Temperature: ${temp}°C, Climate: ${data.weather[0].description}, Humidity: ${data.main.humidity}%, Wind: ${data.wind.speed} m/s`;
 }
+
 // ===============================
-// Tourist Attractions
+// Tourist Attractions (calls backend)
 // ===============================
 
 async function getTouristPlaces(lat, lon){
 
     placesResult.innerHTML = "Loading attractions...";
 
-    const url =
-    `https://api.geoapify.com/v2/places?categories=tourism.sights&filter=circle:${lon},${lat},5000&limit=8&apiKey=${PLACES_API_KEY}`;
-
     try{
-
-        const response = await fetch(url);
+        const response = await fetch(`${API_BASE}/api/places`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ lat, lon })
+        });
 
         const data = await response.json();
 
         if(!data.features || data.features.length===0){
-
             placesResult.innerHTML="No tourist attractions found.";
-
             return;
-
         }
 
         placesResult.innerHTML="";
 
         data.features.forEach(place=>{
-
-            const name =
-            place.properties.name || "Tourist Attraction";
-
-            const address =
-            place.properties.formatted || "Address unavailable";
+            const name = place.properties.name || "Tourist Attraction";
+            const address = place.properties.formatted || "Address unavailable";
 
             placesResult.innerHTML += `
-
             <div class="place-card">
-
                 <h3>📍 ${name}</h3>
-
                 <p>${address}</p>
-
             </div>
-
             `;
 
             // Store attraction data
@@ -235,19 +226,14 @@ async function getTouristPlaces(lat, lon){
             ])
             .addTo(map)
             .bindPopup(name);
-
         });
 
     }
 
     catch(error){
-
         console.log(error);
-
         placesResult.innerHTML="Unable to load attractions.";
-
     }
-
 }
 
 
@@ -424,7 +410,7 @@ marker.bindPopup(city).openPopup();
 }
 
 // ===============================
-// AI Itinerary
+// AI Itinerary (calls backend)
 // ===============================
 
 function extractAIText(data){
@@ -462,59 +448,21 @@ async function generateItinerary(city){
     itineraryResult.innerHTML =
     "<p>🤖 AI is planning your trip...</p>";
 
-    const prompt = `
-Create a short 2-day travel itinerary for ${city}.
-
-Focus only on the destination and practical trip details.
-Keep it concise and limited to about 2000 tokens total.
-
-Include only:
-
-- Morning activities
-- Afternoon activities
-- Evening activities
-- Famous local food
-- 3 short travel tips
-
-Return the response in HTML format using <h3>, <ul> and <li> tags.
-`;
-
     try{
-
-        const response = await fetch(
-         "https://api.groq.com/openai/v1/chat/completions",
-        {
-            method: "POST",
-
+        const response = await fetch(`${API_BASE}/api/itinerary`, {
+            method: 'POST',
             headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${OPENROUTER_API_KEY}`
+                'Content-Type': 'application/json'
             },
-
-            body: JSON.stringify({
-
-                model: "llama-3.3-70b-versatile",
-                messages: [
-                    {
-                        role: "user",
-                        content: prompt
-                    }
-                ],
-                temperature: 0.7
-
-            })
-
+            body: JSON.stringify({ city })
         });
 
         const data = await response.json();
 
-        console.log(data);
-
         if(!response.ok || data.error){
-
             itineraryResult.innerHTML = `
                 <h3>❌ AI Error</h3>
-                <p>${data.error?.message || "Unable to generate itinerary."}</p>
+                <p>${data.error || "Unable to generate itinerary."}</p>
             `;
             return;
         }
@@ -522,12 +470,8 @@ Return the response in HTML format using <h3>, <ul> and <li> tags.
         const text = extractAIText(data);
 
         if(!text){
-
-            itineraryResult.innerHTML =
-            "Unable to generate itinerary.";
-
+            itineraryResult.innerHTML = "Unable to generate itinerary.";
             return;
-
         }
 
         const formattedText = formatAI(text);
@@ -541,12 +485,8 @@ Return the response in HTML format using <h3>, <ul> and <li> tags.
     }
 
     catch(error){
-
         console.log(error);
-
-        itineraryResult.innerHTML =
-        "Unable to connect to AI service.";
-
+        itineraryResult.innerHTML = "Unable to connect to AI service.";
     }
 
 }
